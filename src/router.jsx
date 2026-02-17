@@ -1,0 +1,51 @@
+import { createHashRouter } from "react-router";
+import FrontendLayout from "./layout/FrontendLayout";
+import Home from "./views/front/Home";
+import Products from "./views/front/Products";
+import SingleProduct from "./views/front/SingleProduct";
+import Cart from "./views/front/Cart"
+import NotFound from "./views/front/NotFound";
+import Checkout from "./views/front/Checkout";
+import Login from "./views/Login"
+import AdminLayout from "./AdminLayout";
+import ProductList from "./views/productList";
+
+
+const routers = [
+  {
+    path: '/',
+    element: <FrontendLayout />,
+    children: [
+      {
+        index: true,
+        element: <Home />
+      },
+      {
+        path: 'product',
+        element: <Products />
+      },
+      {
+        path: 'product/:id',  //產品詳情需取得id，寫法:id
+        element: <SingleProduct />
+      },
+      {
+        path: 'cart',
+        element: <Cart />
+      },
+      {
+        path: 'checkout',
+        element: <Checkout />
+      }  
+    ]
+  },
+  {
+    path: '*',
+    element: <NotFound />
+  },
+  {
+    path: '/admin',
+    element: <AdminLayout />,
+  }  
+]
+
+export const router = createHashRouter(routers);
